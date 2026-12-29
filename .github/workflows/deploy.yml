@@ -1,4 +1,4 @@
-name: Deploy Turkey travel journal
+name: Deploy 30 in Turkey
 on:
   push:
     branches: [main]
