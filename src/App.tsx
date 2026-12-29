@@ -1,0 +1,36 @@
+import { useState } from 'react'
+import { ArrowUpRight, CalendarDays, Check, ChevronDown, Compass, MapPin, Menu, Plane, Utensils, X } from 'lucide-react'
+import { days, explore, restaurants, trip } from './content'
+
+type Tab = 'Overview' | 'Itinerary' | 'Explore' | 'Food guide' | 'Travel notes'
+const tabs: Tab[] = ['Overview','Itinerary','Explore','Food guide','Travel notes']
+const statusClass = (s:string) => s.toLowerCase().replaceAll(' ','-')
+function Status({value}:{value:string}) { return <span className={'status '+statusClass(value)}>{value}</span> }
+
+export default function App() {
+  const [tab,setTab] = useState<Tab>('Overview')
+  const [openDay,setOpenDay] = useState(2)
+  const [done,setDone] = useState<string[]>([])
+  const [mobile,setMobile] = useState(false)
+  const toggle = (key:string) => setDone(old => old.includes(key) ? old.filter(x=>x!==key) : [...old,key])
+  return <div className="site">
+    <header className="topbar"><a className="wordmark" href="#top">THE TRAVEL JOURNAL <span>№ 01</span></a><button className="menu-toggle" onClick={()=>setMobile(!mobile)} aria-label="Toggle navigation">{mobile?<X/>:<Menu/>}</button><nav className={mobile?'nav open':'nav'}>{tabs.map(t=><button key={t} className={tab===t?'active':''} onClick={()=>{setTab(t);setMobile(false)}}>{t}</button>)}</nav><div className="top-date">21—30 MAY 2027</div></header>
+    <main id="top">
+      <section className="hero">
+        <div className="hero-copy"><div className="eyebrow"><span/> A JOURNEY THROUGH TURKEY <span/></div><h1>Turkey,<br/><i>in good time.</i></h1><p>{trip.subtitle}</p><button className="text-link" onClick={()=>setTab('Itinerary')}>EXPLORE THE ITINERARY <ArrowUpRight size={15}/></button><div className="hero-meta"><span><CalendarDays size={15}/> {trip.start} — {trip.end}</span><span><MapPin size={15}/> Istanbul & Bodrum</span></div></div>
+        <div className="hero-art"><div className="sun-disc"/><div className="arch arch-back"/><div className="arch arch-front"/><div className="water-line one"/><div className="water-line two"/><div className="art-label">THE AEGEAN<br/>AWAITS</div><div className="art-index">TÜRKIYE · 2027</div></div>
+      </section>
+      <div className="content">
+        {tab==='Overview' && <><div className="section-heading"><div><div className="eyebrow dark">THE PLAN, SO FAR</div><h2>A little of everything.</h2></div><p>Ten days between the energy of Istanbul and the slower rhythm of the Aegean coast.</p></div>
+          <div className="hotel-grid">{trip.hotels.map((h,i)=><article className="hotel-card" key={h.name}><div className="hotel-number">0{i+1} / STAY</div><div className="hotel-city">{h.city}</div><h3>{h.name}</h3><div className="hotel-bottom"><span>{h.dates} 2027</span><Status value={h.status}/></div></article>)}</div>
+          <div className="overview-lower"><div className="next-up"><div className="eyebrow dark">THE HIGHLIGHTS</div><h2>Moments to look forward to.</h2>{[['23 May','Istanbul by day, dinner cruise by night'],['25 May','Birthday celebrations in Bodrum'],['26 May','A boat day around Orak Island']].map(x=><div className="highlight" key={x[0]}><span>{x[0]}</span><b>{x[1]}</b><ArrowUpRight size={15}/></div>)}</div><aside className="booking-note"><Plane size={19}/><div className="eyebrow dark">STILL TO ARRANGE</div><h3>Flights & a few final details.</h3><p>International and domestic flights are not booked yet. The late Bodrum–Istanbul flight on 29 May remains an option for the morning departure on the 30th.</p><button className="text-link" onClick={()=>setTab('Travel notes')}>VIEW TRAVEL NOTES <ArrowUpRight size={15}/></button></aside></div>
+        </>}
+        {tab==='Itinerary' && <><div className="section-heading"><div><div className="eyebrow dark">DAY BY DAY</div><h2>The itinerary.</h2></div><p>Plans, possibilities and breathing room. Tap a day to see what is on the list.</p></div><div className="timeline">{days.map((d,i)=><article className={'day '+(openDay===i?'expanded':'')} key={d.date}><button className="day-head" onClick={()=>setOpenDay(openDay===i?-1:i)}><span className="day-date">{d.date}</span><span className="day-place">{d.place}</span><span className="day-title">{d.title}</span><ChevronDown className="chevron" size={18}/></button>{openDay===i&&<div className="day-body"><p>{d.note}</p><div className="activity-list">{d.items.map(([name,status])=><div className="activity" key={name}><button className={'check '+(done.includes(name)?'checked':'')} onClick={()=>toggle(name)} aria-label={'Mark '+name+' complete'}>{done.includes(name)&&<Check size={12}/>}</button><span className={done.includes(name)?'completed':''}>{name}</span><Status value={status}/></div>)}</div></div>}</article>)}</div></>}
+        {tab==='Explore' && <><div className="section-heading"><div><div className="eyebrow dark">SAVE FOR LATER</div><h2>Places to explore.</h2></div><p>These are options to work into the days, not a rigid checklist. Taksim and the tram are a must.</p></div><div className="explore-grid">{explore.map((p,i)=><article className="explore-card" key={p.name}><span className="explore-no">0{i+1}</span><div><div className="eyebrow dark">{p.kind}</div><h3>{p.name}</h3><p><MapPin size={13}/>{p.area}</p></div>{p.kind==='Must do'&&<Status value="Must do"/>}</article>)}</div></>}
+        {tab==='Food guide' && <><div className="section-heading"><div><div className="eyebrow dark">A TABLE IN TURKEY</div><h2>Food worth finding.</h2></div><p>A running shortlist of restaurants, cafés and sweet stops. Check opening times and reservations nearer the trip.</p></div><div className="food-grid">{restaurants.map((r,i)=><article className="food-card" key={r.name}><div className="food-top"><span>0{i+1}</span><span>{r.area}</span></div><h3>{r.name}</h3><div className="food-type">{r.type}</div><p>{r.note}</p></article>)}</div></>}
+        {tab==='Travel notes' && <><div className="section-heading"><div><div className="eyebrow dark">THE PRACTICAL DETAILS</div><h2>Before we go.</h2></div><p>Bookings, connections and the details to fill in as the trip comes together.</p></div><div className="notes-grid"><article className="note-card"><Plane/><div className="eyebrow dark">FLIGHTS</div><h3>Not booked yet</h3><ul><li>South Africa → Istanbul, departing 21 May</li><li>Istanbul → Bodrum, 24 May</li><li>Possible Bodrum → Istanbul late on 29 May</li><li>Istanbul → South Africa, morning of 30 May</li></ul></article><article className="note-card"><CalendarDays/><div className="eyebrow dark">CONFIRMED STAYS</div><h3>Hotels</h3><ul><li>Nabu Hotel, Istanbul · 22–24 May</li><li>Mirada Exclusive Bodrum · 24–29 May</li></ul><p className="small-note">Gracee Istanbul dinner cruise on 23 May is planned, but still needs booking.</p></article><article className="note-card"><Compass/><div className="eyebrow dark">KEEP FLEXIBLE</div><h3>Open decisions</h3><ul><li>Dubai stopover, depending on flight prices</li><li>Late flight to Istanbul on 29 May</li><li>Beach club on 28 May, subject to value</li><li>Return-night accommodation if required</li></ul></article></div></>}
+      </div>
+    </main>
+    <footer><span>THE TURKEY JOURNAL · 2027</span><span>MADE FOR THE JOURNEY, NOT JUST THE DESTINATION</span></footer>
+  </div>
+}
