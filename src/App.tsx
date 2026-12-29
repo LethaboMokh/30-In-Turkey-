@@ -14,7 +14,7 @@ export default function App() {
   const [mobile,setMobile] = useState(false)
   const toggle = (key:string) => setDone(old => old.includes(key) ? old.filter(x=>x!==key) : [...old,key])
   return <div className="site">
-    <header className="topbar"><a className="wordmark" href="#top">THE TRAVEL JOURNAL <span>№ 01</span></a><button className="menu-toggle" onClick={()=>setMobile(!mobile)} aria-label="Toggle navigation">{mobile?<X/>:<Menu/>}</button><nav className={mobile?'nav open':'nav'}>{tabs.map(t=><button key={t} className={tab===t?'active':''} onClick={()=>{setTab(t);setMobile(false)}}>{t}</button>)}</nav><div className="top-date">21—30 MAY 2027</div></header>
+    <header className="topbar"><a className="wordmark" href="#top">30 IN TURKEY <span>№ 01</span></a><button className="menu-toggle" onClick={()=>setMobile(!mobile)} aria-label="Toggle navigation">{mobile?<X/>:<Menu/>}</button><nav className={mobile?'nav open':'nav'}>{tabs.map(t=><button key={t} className={tab===t?'active':''} onClick={()=>{setTab(t);setMobile(false)}}>{t}</button>)}</nav><div className="top-date">21—30 MAY 2027</div></header>
     <main id="top">
       <section className="hero">
         <div className="hero-copy"><div className="eyebrow"><span/> A JOURNEY THROUGH TURKEY <span/></div><h1>Turkey,<br/><i>in good time.</i></h1><p>{trip.subtitle}</p><button className="text-link" onClick={()=>setTab('Itinerary')}>EXPLORE THE ITINERARY <ArrowUpRight size={15}/></button><div className="hero-meta"><span><CalendarDays size={15}/> {trip.start} — {trip.end}</span><span><MapPin size={15}/> Istanbul & Bodrum</span></div></div>
@@ -31,6 +31,6 @@ export default function App() {
         {tab==='Travel notes' && <><div className="section-heading"><div><div className="eyebrow dark">THE PRACTICAL DETAILS</div><h2>Before we go.</h2></div><p>Bookings, connections and the details to fill in as the trip comes together.</p></div><div className="notes-grid"><article className="note-card"><Plane/><div className="eyebrow dark">FLIGHTS</div><h3>Not booked yet</h3><ul><li>South Africa → Istanbul, departing 21 May</li><li>Istanbul → Bodrum, 24 May</li><li>Possible Bodrum → Istanbul late on 29 May</li><li>Istanbul → South Africa, morning of 30 May</li></ul></article><article className="note-card"><CalendarDays/><div className="eyebrow dark">CONFIRMED STAYS</div><h3>Hotels</h3><ul><li>Nabu Hotel, Istanbul · 22–24 May</li><li>Mirada Exclusive Bodrum · 24–29 May</li></ul><p className="small-note">Gracee Istanbul dinner cruise on 23 May is planned, but still needs booking.</p></article><article className="note-card"><Compass/><div className="eyebrow dark">KEEP FLEXIBLE</div><h3>Open decisions</h3><ul><li>Dubai stopover, depending on flight prices</li><li>Late flight to Istanbul on 29 May</li><li>Beach club on 28 May, subject to value</li><li>Return-night accommodation if required</li></ul></article></div></>}
       </div>
     </main>
-    <footer><span>THE TURKEY JOURNAL · 2027</span><span>MADE FOR THE JOURNEY, NOT JUST THE DESTINATION</span></footer>
+    <footer><span>30 IN TURKEY · MAY 2027</span><span>MADE FOR THE JOURNEY, NOT JUST THE DESTINATION</span></footer>
   </div>
 }
