@@ -12,6 +12,13 @@ const pageMeta: Record<Tab, { title: string; kicker: string; intro: string }> = 
   'Travel notes': { title: 'The details, as they land', kicker: 'TRAVEL NOTES', intro: 'Bookings, connections and the decisions that will bring the trip together.' },
   'Packing list': { title: 'Pack for the Aegean', kicker: 'THE PRE-TRIP EDIT', intro: 'A practical list for city exploring, resort days and a little birthday sparkle.' },
 }
+const sectionVisuals: Partial<Record<Tab, { image: string; alt: string; label: string; caption: string }>> = {
+  Itinerary: { image: 'https://cdn.yerelrehber.com/uploads/2023/63eb781b72585_1676376091.jpg', alt: 'The nostalgic red tram travelling along Istiklal Avenue in Istanbul', label: '01 / THE CITY IN MOTION', caption: 'A day out in Istanbul' },
+  Explore: { image: 'https://www.pelago.com/img/products/TR-Turkey/bodrum-orak-island-turkish-maldives-boat-trip/e8b181db-0e44-4acf-b12c-af046cad407f_bodrum-orak-island-turkish-maldives-boat-trip-xlarge.webp', alt: 'Boats floating in the clear turquoise water around Orak Island near Bodrum', label: '02 / OUT ON THE AEGEAN', caption: 'Orak Island, Bodrum' },
+  'Food guide': { image: 'https://menum.co/storage/menu/657049d7a179e2f5c4af35987cf71f91b2bef663a1203.jpg', alt: 'A generous Turkish breakfast spread with tea, breads, eggs, cheeses and small plates', label: '03 / AT THE TABLE', caption: 'Come hungry' },
+  'Travel notes': { image: 'https://shahitravels.com/assets/images/visa-flatlay.png', alt: 'Passport, boarding pass, map and travel notebook laid out together', label: '04 / THE DETAILS', caption: 'All the little things, in one place' },
+  'Packing list': { image: 'https://assets.glamour.de/photos/648ac45165f97d7cb05a59e0/1%3A1/w_775%2Cc_limit/150623-koffer-pack-5-geniale-tricks-GettyImages-1419610165.jpg', alt: 'An open suitcase neatly packed with folded clothes and travel essentials', label: '05 / READY TO GO', caption: 'A suitcase in progress' },
+}
 const slug = (tab: Tab) => tab.toLowerCase().replace(/ /g, '-')
 const tabFromHash = (): Tab => {
   const key = window.location.hash.replace(/^#\/?/, '')
@@ -77,12 +84,16 @@ export default function App() {
     <main id="top">
       <section className="page-banner">
         <div className="banner-copy"><div className="eyebrow"><span />{meta.kicker}<span /></div><h1>{meta.title.split(' ').slice(0, -1).join(' ')} <i>{meta.title.split(' ').slice(-1)}</i></h1><p>{meta.intro}</p><div className="banner-foot"><span><CalendarDays size={15} /> {trip.start} — {trip.end}</span><span><MapPin size={15} /> ISTANBUL / BODRUM</span></div></div>
-        <div className="destination-pair">
+        {tab === 'Overview' ? <div className="destination-pair">
           <figure className="destination-photo istanbul-photo"><img src="https://cloudinary.hbs.edu/hbsit/image/fetch/q_auto/f_webp/https%3A%2F%2Fwww.hbs.edu%2Fctfassets%2Fpublic%2Fimages%2F5vL9AXq4Le25hZVJrMIHzh-asset%2Fjones-turkey-2800%2520x%25201296.jpg" alt="Galata Tower and Istanbul skyline across the Bosphorus" /><figcaption><span>01 / THE CITY</span><b>Istanbul</b></figcaption></figure>
           <figure className="destination-photo bodrum-photo"><img src="https://static.independent.co.uk/s3fs-public/thumbnails/image/2017/08/23/09/bodrum.jpg?fit=crop&height=1200&width=1200" alt="Turquoise Bodrum bay with whitewashed houses and bougainvillea" /><figcaption><span>02 / THE COAST</span><b>Bodrum</b></figcaption></figure>
           <div className="photo-note">A CITY TO GET LOST IN. A COAST TO SLOW DOWN IN.</div>
-        </div>
-        <div className="banner-index"><span>30 / 05 / 27</span><span>PERSONAL TRAVEL JOURNAL</span></div>
+        </div> : <div className="section-visual">
+          <img src={sectionVisuals[tab]?.image} alt={sectionVisuals[tab]?.alt} />
+          <div className="section-visual-shade" />
+          <div className="section-visual-caption"><span>{sectionVisuals[tab]?.label}</span><b>{sectionVisuals[tab]?.caption}</b></div>
+        </div>}
+                <div className="banner-index"><span>30 / 05 / 27</span><span>PERSONAL TRAVEL JOURNAL</span></div>
       </section>
       <div className="content" key={tab}>
         {tab === 'Overview' && <>
