@@ -1,6 +1,6 @@
-# Turkey 2027 Travel Journal
+# 30 in Turkey · May 2027
 
-A responsive travel journal for the Turkey trip, 21–30 May 2027.
+A responsive trip site for the Turkey birthday trip, 21–30 May 2027.
 
 ## Update trip content
 Edit `src/content.ts` to update the itinerary, hotel details, restaurant shortlist and places to explore. The site deploys automatically to GitHub Pages whenever changes are pushed to `main`.
