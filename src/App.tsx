@@ -4,7 +4,7 @@ import { days, explore, restaurants, trip } from './content'
 
 type Tab = 'Overview' | 'Itinerary' | 'Explore' | 'Food guide' | 'Travel notes'
 const tabs: Tab[] = ['Overview','Itinerary','Explore','Food guide','Travel notes']
-const statusClass = (s:string) => s.toLowerCase().replaceAll(' ','-')
+const statusClass = (s:string) => s.toLowerCase().replace(/ /g,'-')
 function Status({value}:{value:string}) { return <span className={'status '+statusClass(value)}>{value}</span> }
 
 export default function App() {
